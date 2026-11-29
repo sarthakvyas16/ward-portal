@@ -7,7 +7,8 @@ const connectDB = require("./db");
 const wardTeamRoutes = require("./routes/wardTeamRoutes");
 const mediaRoutes = require("./routes/mediaRoutes");
 const developmentRoutes = require("./routes/developmentRoutes");
-
+const complaintRoutes = require("./routes/complaintRoutes");
+const complaintUploadRoutes = require("./routes/complaintUploadRoutes");
 
 
 const app = express();
@@ -21,6 +22,9 @@ app.use("/api/ward-team", wardTeamRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/media", mediaRoutes);
 app.use("/api/development", developmentRoutes);
+app.use("/api/complaints", complaintRoutes);
+app.use("/api/complaint-media", complaintUploadRoutes);
+
 
 
 app.get("/", (req, res) => {
