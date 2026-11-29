@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -8,19 +7,12 @@ import {
   Wrench,
   CheckCircle2,
   ArrowRight,
+  MapPin,
 } from "lucide-react";
-
-const demoComplaint = {
-  id: "WARD-2026-001",
-  title: "Street light repair request",
-  category: "Street Lights",
-  address: "Ward No. 2, Bareilly",
-  status: "In Progress",
-};
 
 const steps = [
   { title: "Complaint Received", icon: FileCheck },
-  { title: "Under Review", icon: Clock3 },
+  { title: "Pending / Under Review", icon: Clock3 },
   { title: "Work In Progress", icon: Wrench },
   { title: "Resolved", icon: CheckCircle2 },
 ];
@@ -29,27 +21,61 @@ export default function ComplaintTracking() {
   const [complaintId, setComplaintId] = useState("");
   const [result, setResult] = useState(null);
   const [searched, setSearched] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSearch = (e) => {
+  const handleSearch = async (e) => {
     e.preventDefault();
-    setSearched(true);
 
-    if (complaintId.trim().toUpperCase() === demoComplaint.id) {
-      setResult(demoComplaint);
-    } else {
-      setResult(null);
+    if (loading || !complaintId.trim()) return;
+
+    setLoading(true);
+    setSearched(false);
+    setResult(null);
+    setErrorMessage("");
+
+    try {
+      const BASE_URL = (
+        import.meta.env.VITE_API_URL ||
+        "https://ward-portal-zu84.onrender.com"
+      ).replace(/\/+$/, "");
+
+      const applicationNumber = complaintId.trim().toUpperCase();
+
+      const response = await fetch(
+        `${BASE_URL}/api/complaints/track/${encodeURIComponent(applicationNumber)}`
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Complaint not found.");
+      }
+
+      const complaint = data.complaint || data.data || data;
+
+      setResult(complaint);
+      setSearched(true);
+    } catch (err) {
+      setErrorMessage(err.message || "Unable to fetch complaint.");
+      setSearched(true);
+    } finally {
+      setLoading(false);
     }
   };
 
-  const currentStep = result
-    ? result.status === "Resolved"
+  const status = result?.status || "Pending";
+
+  const currentStep =
+    status === "Resolved"
       ? 3
-      : result.status === "In Progress"
+      : status === "In Progress"
         ? 2
-        : result.status === "Under Review"
+        : status === "Pending" || status === "Under Review"
           ? 1
-          : 0
-    : -1;
+          : 0;
+
+  const attachments = result?.attachments || [];
 
   return (
     <section id="tracking" className="px-5 py-24 md:px-12 lg:px-20">
@@ -93,8 +119,9 @@ export default function ComplaintTracking() {
                     setComplaintId(e.target.value);
                     setSearched(false);
                     setResult(null);
+                    setErrorMessage("");
                   }}
-                  placeholder="e.g. WARD-2026-001"
+                  placeholder="e.g. WARD-2026-0001"
                   className="w-full rounded-2xl border border-white/10 bg-[#161316] py-4 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-[#777] focus:border-[#FF6D29]"
                   required
                 />
@@ -102,33 +129,16 @@ export default function ComplaintTracking() {
 
               <button
                 type="submit"
-                className="flex items-center justify-center gap-2 rounded-2xl bg-[#FF6D29] px-7 py-4 font-bold text-[#161316] transition hover:bg-[#F6D2BD]"
+                disabled={loading}
+                className="flex items-center justify-center gap-2 rounded-2xl bg-[#FF6D29] px-7 py-4 font-bold text-[#161316] transition hover:bg-[#F6D2BD] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Track Status
-                <ArrowRight size={17} />
+                {loading ? "Searching..." : "Track Status"}
+                {!loading && <ArrowRight size={17} />}
               </button>
             </div>
           </form>
 
-          {/* Demo Hint */}
-          <div className="mt-5 rounded-xl border border-[#FF6D29]/15 bg-[#FF6D29]/5 p-4">
-            <p className="text-xs leading-6 text-[#BABABA]">
-              Demo ID:{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  setComplaintId(demoComplaint.id);
-                  setResult(null);
-                  setSearched(false);
-                }}
-                className="font-bold text-[#FF6D29] underline underline-offset-4"
-              >
-                WARD-2026-001
-              </button>
-            </p>
-          </div>
-
-          {/* Result */}
+          {/* Search Result */}
           {searched && (
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -137,22 +147,36 @@ export default function ComplaintTracking() {
             >
               {result ? (
                 <div className="rounded-2xl border border-white/10 bg-[#161316] p-5 md:p-7">
+                  {/* Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="text-xs text-[#BABABA]">
-                      Reference: {result.id}
+                      Reference: {result.applicationNumber || complaintId.toUpperCase()}
                     </span>
+
                     <span className="rounded-full bg-[#FF6D29]/10 px-3 py-1.5 text-xs font-bold text-[#FF6D29]">
-                      {result.status}
+                      {status}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-xl font-bold">{result.title}</h3>
+                  {/* Complaint Details */}
+                  <h3 className="mt-5 text-xl font-bold">
+                    {result.category || "Complaint"}
+                  </h3>
+
                   <p className="mt-2 text-sm text-[#BABABA]">
                     Category: {result.category}
                   </p>
-                  <p className="mt-1 text-sm text-[#BABABA]">
-                    Location: {result.address}
-                  </p>
+
+                  <div className="mt-2 flex items-start gap-2 text-sm text-[#BABABA]">
+                    <MapPin size={16} className="mt-0.5 shrink-0" />
+                    <span>{result.address}</span>
+                  </div>
+
+                  {result.description && (
+                    <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-[#BABABA]">
+                      {result.description}
+                    </p>
+                  )}
 
                   {/* Timeline */}
                   <div className="mt-8 space-y-0">
@@ -204,6 +228,79 @@ export default function ComplaintTracking() {
                       );
                     })}
                   </div>
+
+                  {/* Admin Remarks */}
+                  {result.adminRemarks && (
+                    <div className="mt-8 rounded-2xl border border-[#FF6D29]/20 bg-[#FF6D29]/5 p-5">
+                      <h4 className="text-sm font-bold text-[#FF6D29]">
+                        Ward Team Remarks
+                      </h4>
+                      <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-[#BABABA]">
+                        {result.adminRemarks}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Uploaded Attachments */}
+                  {attachments.length > 0 && (
+                    <div className="mt-8">
+                      <h4 className="mb-4 text-sm font-bold text-white">
+                        Submitted Photos / Videos / Audio
+                      </h4>
+
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        {attachments.map((media, index) => {
+                          const mediaType =
+                            media.resourceType ||
+                            (media.type?.startsWith("video")
+                              ? "video"
+                              : media.type?.startsWith("audio")
+                                ? "audio"
+                                : "image");
+
+                          return (
+                            <div
+                              key={media.publicId || media.url || index}
+                              className="overflow-hidden rounded-2xl border border-white/10 bg-[#201c20]"
+                            >
+                              {mediaType === "video" ? (
+                                <video
+                                  src={media.url}
+                                  controls
+                                  className="w-full"
+                                />
+                              ) : mediaType === "audio" ? (
+                                <div className="p-4">
+                                  <audio
+                                    src={media.url}
+                                    controls
+                                    className="w-full"
+                                  />
+                                </div>
+                              ) : (
+                                <a
+                                  href={media.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  <img
+                                    src={media.url}
+                                    alt={`Complaint attachment ${index + 1}`}
+                                    className="max-h-80 w-full object-contain"
+                                    loading="lazy"
+                                  />
+                                </a>
+                              )}
+
+                              <p className="truncate px-3 py-3 text-xs text-[#BABABA]">
+                                {media.originalName || `Attachment ${index + 1}`}
+                              </p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="rounded-2xl border border-red-500/20 bg-red-500/5 p-5 text-sm text-[#BABABA]">
@@ -211,9 +308,13 @@ export default function ComplaintTracking() {
                     Complaint not found
                   </p>
                   <p className="mt-2 leading-6">
-                    Demo mein sirf WARD-2026-001 available hai.
-                    Real complaint tracking database connect hone ke baad active hogi.
+                    Is application number ko verify karein aur dobara try karein.
                   </p>
+                  {errorMessage && (
+                    <p className="mt-2 text-xs text-red-300">
+                      {errorMessage}
+                    </p>
+                  )}
                 </div>
               )}
             </motion.div>

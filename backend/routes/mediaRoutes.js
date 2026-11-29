@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 const multer = require("multer");
@@ -18,7 +19,10 @@ const storage = multer.diskStorage({
     cb(null, uploadDir);
   },
   filename: (req, file, cb) => {
-    cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}${path.extname(file.originalname)}`);
+    cb(
+      null,
+      `${Date.now()}-${Math.round(Math.random() * 1e9)}${path.extname(file.originalname)}`
+    );
   },
 });
 
@@ -43,6 +47,7 @@ const upload = multer({
   },
 });
 
+// POST /api/media/upload
 router.post(
   "/upload",
   authMiddleware,
@@ -73,7 +78,7 @@ router.post(
     });
   },
   async (req, res) => {
-    let tempFilePath = req.file?.path;
+    const tempFilePath = req.file?.path;
 
     try {
       if (!req.file) {
@@ -132,7 +137,6 @@ router.post(
   }
 );
 
-
 // POST /api/media/delete
 router.post("/delete", authMiddleware, async (req, res) => {
   try {
@@ -152,7 +156,7 @@ router.post("/delete", authMiddleware, async (req, res) => {
       });
     }
 
-    // Only allow deletion from our Development media folder
+    // Only allow deletion from Development media folder
     if (!publicId.startsWith("ward-portal/development/")) {
       return res.status(403).json({
         success: false,
@@ -188,5 +192,3 @@ router.post("/delete", authMiddleware, async (req, res) => {
 });
 
 module.exports = router;
-
-

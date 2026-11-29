@@ -107,7 +107,7 @@ router.post("/upload", (req, res, next) => {
 
     const result = await cloudinary.uploader.upload(tempFilePath, {
       folder: "ward-portal/complaints",
-      resource_type: resourceType,
+      resource_type: resourceType === "audio" ? "video" : resourceType,
       timeout: 120000,
     });
 
@@ -123,14 +123,20 @@ router.post("/upload", (req, res, next) => {
         size: req.file.size,
       },
     });
-  } catch (error) {
-    console.error("Complaint upload error:", error);
+  } 
+  
+ catch (error) {
+  console.error("========== CLOUDINARY UPLOAD ERROR ==========");
+  console.error("Error name:", error.name);
+  console.error("Error message:", error.message);
+  console.error("Error details:", error);
+  console.error("==========================================");
 
-    return res.status(500).json({
-      success: false,
-      message: "Complaint attachment upload failed",
-    });
-  } finally {
+  return res.status(500).json({
+    success: false,
+    message: error.message || "Complaint attachment upload failed",
+  });
+} finally {
     if (tempFilePath && fs.existsSync(tempFilePath)) {
       fs.unlink(tempFilePath, (err) => {
         if (err) console.error("Temp file cleanup error:", err);

@@ -220,7 +220,7 @@ useEffect(() => {
     className="flex justify-center md:justify-end items-center"
   >
     <img
-      src="/modi-yogi.png"
+      src="/yogi-modi.png"
       alt="Narendra Modi Ji and Yogi Adityanath Ji"
       className="w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[420px] h-auto object-contain"
     />
