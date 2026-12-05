@@ -127,22 +127,22 @@ export default function Footer() {
             <div className="space-y-4 text-sm text-[#BABABA]">
               <div className="flex items-start gap-3">
                 <MapPin size={17} className="mt-1 shrink-0 text-[#FF6D29]" />
-                <span>Ward No. 2, Bareilly, Uttar Pradesh</span>
+                <span>मकान संख्या 58, ईश्वर एन्क्लेव, संजय नगर रोड, मेगासिटी के पास, बरेली, उत्तर प्रदेश।</span>
               </div>
 
               <div className="flex items-start gap-3">
                 <Phone size={17} className="mt-1 shrink-0 text-[#FF6D29]" />
-                <span>Contact details to be updated</span>
+                <span>+91 7017334194</span>
               </div>
 
               <div className="flex items-start gap-3">
                 <Mail size={17} className="mt-1 shrink-0 text-[#FF6D29]" />
-                <span>Email address to be updated</span>
+                <span>commandovijay35@gmail.com</span>
               </div>
 
               <div className="flex items-start gap-3">
                 <Clock size={17} className="mt-1 shrink-0 text-[#FF6D29]" />
-                <span>Office timings to be updated</span>
+                <span>24 HOURS</span>
               </div>
             </div>
           </div>

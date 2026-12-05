@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import HomeLeadership from "./components/HomeLeadership";
+import FamilyRegistration from "./components/FamilyRegistration";
 import LatestUpdates from "./components/LatestUpdates";
 import Development from "./components/Development";
 import ComplaintForm from "./components/ComplaintForm";
@@ -18,9 +19,10 @@ import DevelopmentPage from "./pages/DevelopmentPage";
 import DevelopmentDetailsPage from "./pages/DevelopmentDetailsPage";
 import NewsDetailsPage from "./pages/NewsDetailsPage";
 import WardTeam from "./pages/WardTeam";
+import EventDetailsPage from "./pages/EventDetailsPage";
+
 import VisitorCounter from "./components/VisitorCounter";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import EventDetailsPage from "./pages/EventDetailsPage";
 
 function Home() {
   return (
@@ -30,7 +32,10 @@ function Home() {
       {/* Main Ward Leadership */}
       <HomeLeadership />
 
-      {/* Latest News */}
+      {/* BJP Family Registration */}
+      <FamilyRegistration />
+
+      {/* Latest News & Events */}
       <LatestUpdates />
 
       {/* Development Works */}
@@ -79,14 +84,10 @@ export default function App() {
         <Route path="/development/:id" element={<DevelopmentDetailsPage />} />
         <Route path="/news/:id" element={<NewsDetailsPage />} />
         <Route path="/ward-team" element={<WardTeam />} />
-        <Route path="/events/:id" element={<EventDetailsPage />}
-        
-/>
+        <Route path="/events/:id" element={<EventDetailsPage />} />
       </Routes>
 
-    <SpeedInsights />
-      
+      <SpeedInsights />
     </BrowserRouter>
-    
   );
 }

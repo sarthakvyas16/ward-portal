@@ -212,7 +212,7 @@ useEffect(() => {
     <div className="w-16 h-1 bg-[#FF6D29] rounded-full mt-6 mx-auto md:mx-0" />
   </motion.div>
 
-  {/* RIGHT - Modi Ji & Yogi Ji Image (40%) */}
+  {/* RIGHT - hover effect (40%) */}
  
 <motion.div
   initial={{ opacity: 0, y: 25 }}

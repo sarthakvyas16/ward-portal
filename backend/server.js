@@ -13,6 +13,7 @@ const visitorRoutes = require("./routes/visitorRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const eventMediaRoutes = require("./routes/eventMediaRoutes");
 console.log("EVENT ROUTES LOADED:", typeof eventRoutes);
+const familyRegistrationRoutes = require("./routes/familyRegistrationRoutes");
 
 
 const app = express();
@@ -31,6 +32,7 @@ app.use("/api/complaint-media", complaintUploadRoutes);
 app.use("/api/visitors", visitorRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/event-media", eventMediaRoutes);
+app.use("/api/family-registration", familyRegistrationRoutes);
 
 
 app.get("/api/events-test", (req, res) => {
