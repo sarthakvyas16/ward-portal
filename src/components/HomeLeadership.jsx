@@ -213,18 +213,109 @@ useEffect(() => {
   </motion.div>
 
   {/* RIGHT - Modi Ji & Yogi Ji Image (40%) */}
-  <motion.div
-    initial={{ opacity: 0, x: 30 }}
-    animate={{ opacity: 1, x: 0 }}
-    transition={{ duration: 0.7 }}
-    className="flex justify-center md:justify-end items-center"
-  >
-    <img
-      src="/yogi-modi.png"
-      alt="Narendra Modi Ji and Yogi Adityanath Ji"
-      className="w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[420px] h-auto object-contain"
+ 
+<motion.div
+  initial={{ opacity: 0, y: 25 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8 }}
+  className="flex w-full justify-center md:justify-end"
+>
+  <div className="group relative w-full max-w-[420px] rounded-[28px] p-[2px] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_45px_rgba(255,109,41,0.30)] active:scale-[0.98]">
+
+    {/* Animated Glowing Border */}
+    <motion.div
+      animate={{ rotate: 360 }}
+      transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
+      className="absolute -inset-[2px] rounded-[30px] opacity-80"
+      style={{
+        background:
+          "conic-gradient(from 0deg, transparent 0deg, #FF6D29 70deg, transparent 140deg, #FF6D29 220deg, transparent 300deg)",
+      }}
     />
-  </motion.div>
+
+    {/* Outer Glow */}
+    <div className="absolute -inset-3 rounded-[35px] bg-[#FF6D29]/10 blur-2xl transition-all duration-500 group-hover:bg-[#FF6D29]/25" />
+
+    {/* Main Card */}
+    <div className="relative overflow-hidden rounded-[26px] border border-[#FF6D29]/20 bg-gradient-to-br from-[#29201F] via-[#1D191B] to-[#161316] p-6 sm:p-9">
+
+      {/* Background Light Effects */}
+      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#FF6D29]/10 blur-3xl transition-all duration-700 group-hover:bg-[#FF6D29]/20" />
+
+      <div className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-orange-700/10 blur-3xl" />
+
+      <div className="relative">
+
+        {/* Top Label */}
+        <div className="flex items-center justify-between">
+          <span className="rounded-full border border-[#FF6D29]/30 bg-[#FF6D29]/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] text-[#FF6D29]">
+            BAREILLY • UP
+          </span>
+
+          <span className="text-xs font-semibold tracking-widest text-white/30">
+            
+          </span>
+        </div>
+
+        {/* Main Heading */}
+        <div className="mt-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#BABABA]">
+            Your Ward, Your Voice
+          </p>
+
+          <h2 className="mt-3 text-6xl font-black leading-none tracking-tighter text-white sm:text-7xl transition-all duration-500 group-hover:drop-shadow-[0_0_15px_rgba(255,109,41,0.25)]">
+            WARD
+            <span className="ml-3 text-[#FF6D29]">02</span>
+          </h2>
+
+          <div className="mt-5 flex items-center gap-3">
+            <div className="h-[3px] w-12 rounded-full bg-[#FF6D29] transition-all duration-500 group-hover:w-20 group-hover:shadow-[0_0_12px_#FF6D29]" />
+
+            <p className="text-base font-bold tracking-[0.18em] text-[#F6D2BD] sm:text-lg">
+              JATAV PURA
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Information */}
+        <div className="mt-9 grid grid-cols-3 gap-2 border-t border-white/10 pt-5">
+          <div>
+            <p className="text-[9px] tracking-widest text-white/40">
+              FOCUS
+            </p>
+            <p className="mt-1 text-xs font-bold text-white">
+              विकास
+            </p>
+          </div>
+
+          <div>
+            <p className="text-[9px] tracking-widest text-white/40">
+              MISSION
+            </p>
+            <p className="mt-1 text-xs font-bold text-white">
+              जनसेवा
+            </p>
+          </div>
+
+          <div>
+            <p className="text-[9px] tracking-widest text-white/40">
+              VISION
+            </p>
+            <p className="mt-1 text-xs font-bold text-white">
+              विश्वास
+            </p>
+          </div>
+        </div>
+
+        {/* Background Number */}
+        <div className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 text-[170px] font-black leading-none text-white/[0.025] sm:block">
+          02
+        </div>
+
+      </div>
+    </div>
+  </div>
+</motion.div>
 
 </div>
 
