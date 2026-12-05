@@ -1,18 +1,13 @@
+
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Eye, TrendingUp } from "lucide-react";
-import { Counter } from "counterapi";
 
-const WORKSPACE = "ward02-jatav-pura";
-const COUNTER_NAME = "website-visits";
-const SESSION_KEY = "ward02_visit_counted";
-
-const counter = new Counter({
-  workspace: WORKSPACE,
-});
+const BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 export default function VisitorCounter() {
   const [count, setCount] = useState(null);
+  const [todayCount, setTodayCount] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -21,19 +16,23 @@ export default function VisitorCounter() {
 
     async function loadCounter() {
       try {
-        let result;
+        const response = await fetch(`${BASE_URL}/api/visitors/visit`, {
+          method: "POST",
+        });
 
-        // Is session mein pehli baar visit count karo
-        if (!sessionStorage.getItem(SESSION_KEY)) {
-          result = await counter.up(COUNTER_NAME);
-          sessionStorage.setItem(SESSION_KEY, "true");
-        } else {
-          // Same session mein dobara count nahi badhega
-          result = await counter.get(COUNTER_NAME);
+        if (!response.ok) {
+          throw new Error("Visitor API failed");
+        }
+
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error("Visitor count unavailable");
         }
 
         if (!cancelled) {
-          setCount(result.data.up_count);
+          setCount(result.totalVisitors);
+          setTodayCount(result.todayVisitors);
           setError(false);
         }
       } catch (err) {
@@ -89,14 +88,20 @@ export default function VisitorCounter() {
             </motion.p>
 
             <div className="mt-4 flex items-center gap-2 text-sm text-[#BABABA]">
-              <TrendingUp size={16} className="text-[#FF6D29" />
+              <TrendingUp size={16} className="text-[#FF6D29]" />
               <span>Ward 02 · Jatav Pura</span>
             </div>
 
+            {!loading && !error && (
+              <p className="mt-3 text-sm text-[#BABABA]">
+                आज के विज़िटर: {todayCount?.toLocaleString("en-IN")}
+              </p>
+            )}
+
             <p className="mt-3 text-xs text-[#777]">
               {error
-                ? "Counter load nahi hua. Refresh karke try karein."
-                : "Visitors count is updated live through CounterAPI."}
+                ? "Visitor count load nahi hua. Please try again."
+                : "Visitor statistics updated live."}
             </p>
           </div>
         </motion.div>

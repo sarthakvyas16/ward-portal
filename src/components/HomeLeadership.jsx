@@ -193,16 +193,16 @@ useEffect(() => {
 
     <h1 className="text-white font-black leading-[1.05] tracking-tight">
       <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl">
-        WARD NO. 2
+        वार्ड संख्या २
       </span>
 
       <span className="block text-3xl sm:text-4xl lg:text-5xl xl:text-6xl text-[#FF6D29] mt-2">
-        JATAV PURA
+        जाटव पुरा
       </span>
     </h1>
 
     <h2 className="text-white text-lg sm:text-xl md:text-2xl font-bold mt-6">
-      विकसित वार्ड, विकसित भारत।
+      Viksit वार्ड, Viksit भारत।
     </h2>
 
     <p className="text-[#BABABA] text-sm sm:text-base max-w-xl mx-auto md:mx-0 mt-3 leading-relaxed">

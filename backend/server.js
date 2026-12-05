@@ -9,6 +9,7 @@ const mediaRoutes = require("./routes/mediaRoutes");
 const developmentRoutes = require("./routes/developmentRoutes");
 const complaintRoutes = require("./routes/complaintRoutes");
 const complaintUploadRoutes = require("./routes/complaintUploadRoutes");
+const visitorRoutes = require("./routes/visitorRoutes");
 
 
 const app = express();
@@ -24,6 +25,7 @@ app.use("/api/media", mediaRoutes);
 app.use("/api/development", developmentRoutes);
 app.use("/api/complaints", complaintRoutes);
 app.use("/api/complaint-media", complaintUploadRoutes);
+app.use("/api/visitors", visitorRoutes);
 
 
 
