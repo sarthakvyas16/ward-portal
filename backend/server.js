@@ -10,6 +10,9 @@ const developmentRoutes = require("./routes/developmentRoutes");
 const complaintRoutes = require("./routes/complaintRoutes");
 const complaintUploadRoutes = require("./routes/complaintUploadRoutes");
 const visitorRoutes = require("./routes/visitorRoutes");
+const eventRoutes = require("./routes/eventRoutes");
+const eventMediaRoutes = require("./routes/eventMediaRoutes");
+console.log("EVENT ROUTES LOADED:", typeof eventRoutes);
 
 
 const app = express();
@@ -26,6 +29,13 @@ app.use("/api/development", developmentRoutes);
 app.use("/api/complaints", complaintRoutes);
 app.use("/api/complaint-media", complaintUploadRoutes);
 app.use("/api/visitors", visitorRoutes);
+app.use("/api/events", eventRoutes);
+app.use("/api/event-media", eventMediaRoutes);
+
+
+app.get("/api/events-test", (req, res) => {
+  res.json({ success: true, message: "Events route working" });
+});
 
 
 

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -80,6 +81,7 @@ export default function ComplaintTracking() {
   return (
     <section id="tracking" className="px-5 py-24 md:px-12 lg:px-20">
       <div className="mx-auto max-w-7xl">
+
         {/* Heading */}
         <div className="mb-12 text-center">
           <div className="mb-4 flex items-center justify-center gap-2 text-[#FF6D29]">
@@ -147,6 +149,7 @@ export default function ComplaintTracking() {
             >
               {result ? (
                 <div className="rounded-2xl border border-white/10 bg-[#161316] p-5 md:p-7">
+
                   {/* Header */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <span className="text-xs text-[#BABABA]">
@@ -235,6 +238,7 @@ export default function ComplaintTracking() {
                       <h4 className="text-sm font-bold text-[#FF6D29]">
                         Ward Team Remarks
                       </h4>
+
                       <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-[#BABABA]">
                         {result.adminRemarks}
                       </p>
@@ -307,9 +311,11 @@ export default function ComplaintTracking() {
                   <p className="font-bold text-red-400">
                     Complaint not found
                   </p>
+
                   <p className="mt-2 leading-6">
                     Is application number ko verify karein aur dobara try karein.
                   </p>
+
                   {errorMessage && (
                     <p className="mt-2 text-xs text-red-300">
                       {errorMessage}
@@ -320,6 +326,54 @@ export default function ComplaintTracking() {
             </motion.div>
           )}
         </div>
+
+        {/* Developer Credit */}
+        <div className="mt-12 flex justify-center px-4">
+          <div className="group relative w-full max-w-2xl overflow-hidden rounded-2xl border border-[#FF6D29]/30 bg-[#211d20] p-6 text-center shadow-[0_0_22px_rgba(255,109,41,0.10)] transition-all duration-500 active:scale-[0.98] hover:-translate-y-2 hover:border-[#FF6D29]/70 hover:shadow-[0_15px_50px_rgba(255,109,41,0.20)] md:p-8">
+
+            {/* Background Glow */}
+            <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#FF6D29]/10 blur-3xl transition-all duration-700 group-hover:bg-[#FF6D29]/25" />
+
+            <p className="relative text-[10px] font-bold uppercase tracking-[0.35em] text-[#8F898D]">
+              Website crafted with passion
+            </p>
+
+            <h3 className="relative mt-3 text-xl font-extrabold text-white md:text-2xl">
+              Designed & Developed by
+            </h3>
+
+            <p className="relative mt-2 inline-block text-2xl font-black tracking-wide text-[#FF6D29] drop-shadow-[0_0_12px_rgba(255,109,41,0.35)] transition-all duration-500 group-hover:scale-105 group-hover:tracking-widest md:text-3xl">
+              Sarthak Vyas
+            </p>
+
+            {/* Animated Underline */}
+            <div className="mx-auto mt-4 h-[2px] w-12 rounded-full bg-[#FF6D29] transition-all duration-500 group-hover:w-32" />
+
+            {/* Contact */}
+            <a
+              href="tel:+917060591804"
+              className="relative mt-5 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-[#D6D0D2] transition-all duration-300 hover:border-[#FF6D29]/50 hover:bg-[#FF6D29]/10 hover:text-[#FF6D29]"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF6D29]/10 text-[#FF6D29]">
+                📞
+              </span>
+
+              <span>
+                <span className="block text-[10px] text-[#8F898D]">
+                  Get in touch
+                </span>
+                +91 70605 91804
+              </span>
+            </a>
+
+            {/* Copyright */}
+            <p className="relative mt-6 text-[10px] tracking-wider text-[#716B70]">
+              © {new Date().getFullYear()} · All Rights Reserved
+            </p>
+
+          </div>
+        </div>
+
       </div>
     </section>
   );

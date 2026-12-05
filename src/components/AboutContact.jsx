@@ -13,23 +13,23 @@ import {
 const contactItems = [
   {
     icon: MapPin,
-    label: "WARD OFFICE",
-    value: "Ward No. 2, Bareilly, Uttar Pradesh",
+    label: "वार्ड कार्यालय का पता / WARD OFFICE",
+    value: "मकान संख्या 58, ईश्वर एन्क्लेव, संजय नगर रोड, मेगासिटी के पास, बरेली, उत्तर प्रदेश।",
   },
   {
     icon: Phone,
-    label: "CONTACT NUMBER",
-    value: "Contact details to be updated",
+    label: "संपर्क नंबर / CONTACT NUMBER",
+    value: "+91 7017334194",
   },
   {
     icon: Mail,
-    label: "EMAIL",
-    value: "Email address to be updated",
+    label: "  ईमेल / EMAIL ",
+    value: "commandovijay35@gmail.com",
   },
   {
     icon: Clock,
-    label: "OFFICE HOURS",
-    value: "Office timings to be updated",
+    label: " कार्यालय समय / OFFICE HOURS ",
+    value: "24 HOURS",
   },
 ];
 
@@ -55,22 +55,45 @@ export default function AboutContact() {
               </div>
 
               <h2 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
-                A Ward That
+                एक ऐसा वार्ड,
                 <br />
-                <span className="text-[#FF6D29]">Moves Forward.</span>
+                <span className="text-[#FF6D29]">जो निरंतर प्रगति की ओर अग्रसर है।</span>
               </h2>
 
-              <p className="mt-6 max-w-xl text-sm leading-8 text-[#BABABA] md:text-base">
-                Ward No. 2 ka ye digital platform residents aur ward
-                administration ke beech communication ko accessible,
-                transparent aur convenient banane ki ek initiative hai.
-              </p>
+             <div className="mt-6 max-w-xl space-y-5">
 
-              <p className="mt-4 max-w-xl text-sm leading-8 text-[#BABABA] md:text-base">
-                Safai, road, drainage, street lights aur public
-                facilities se judi information aur complaints ko
-                ek hi platform par lana hamara objective hai.
-              </p>
+  <p className="text-sm leading-8 text-[#D6D0D2] md:text-base">
+    <span className="font-bold text-[#FF6D29]">
+      वार्ड नंबर 02 
+    </span>
+    का यह डिजिटल प्लेटफॉर्म क्षेत्र के नागरिकों और वार्ड प्रशासन के बीच संवाद को सरल, सुलभ और पारदर्शी बनाने की एक सार्थक पहल है।
+  </p>
+
+  <p className="text-sm leading-8 text-[#D6D0D2] md:text-base">
+    हमारा उद्देश्य वार्डवासियों को एक ऐसा सुविधाजनक मंच उपलब्ध कराना है, जहाँ वे
+    <span className="font-semibold text-white">
+      {" "}सफाई व्यवस्था, सड़क, नाली एवं जल निकासी, स्ट्रीट लाइट
+    </span>
+    और अन्य सार्वजनिक सुविधाओं से जुड़ी जानकारी प्राप्त कर सकें तथा अपनी समस्याओं और शिकायतों को आसानी से प्रशासन तक पहुँचा सकें।
+  </p>
+
+  <p className="text-sm leading-8 text-[#D6D0D2] md:text-base">
+    इस पहल के माध्यम से जनसमस्याओं के समाधान, विकास कार्यों की जानकारी और नागरिकों की भागीदारी को बढ़ावा देना हमारा प्रयास है।
+  </p>
+
+  <div className="border-l-4 border-[#FF6D29] bg-[#FF6D29]/[0.08] rounded-r-xl px-5 py-4">
+    <p className="text-xs font-bold tracking-[0.18em] text-[#FF6D29] uppercase">
+      हमारा संकल्प
+    </p>
+
+    <p className="mt-2 text-base font-extrabold leading-7 text-white md:text-lg">
+      बेहतर संवाद,
+      <span className="text-[#FF6D29]"> पारदर्शी व्यवस्था </span>
+      और विकसित वार्ड।
+    </p>
+  </div>
+
+</div>
 
               <a
                 href="#services"

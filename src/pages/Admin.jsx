@@ -14,6 +14,7 @@ import {
   Clock,
   CheckCircle2,
   LogOut,
+  CalendarDays,
   
 } from "lucide-react";
 
@@ -21,6 +22,7 @@ import AdminDevelopment from "./AdminDevelopment";
 import AdminComplaints from "./AdminComplaints";
 import AdminNews from "./AdminNews";
 import AdminWardTeam from "./AdminWardTeam";
+import AdminEvents from "./AdminEvents";
 
 export default function Admin({ onLogout }) {
   const [activeTab, setActiveTab] = useState("Dashboard");
@@ -33,6 +35,7 @@ export default function Admin({ onLogout }) {
     { name: "Ward Team", icon: Users },
     { name: "Media Gallery", icon: Image },
     { name: "Settings", icon: Settings },
+    { name: "Events", icon: CalendarDays },
   ];
 
   const stats = [
@@ -211,6 +214,9 @@ export default function Admin({ onLogout }) {
   /* COMPLAINTS SECTION */
 ) : activeTab === "Complaints" ? (
   <AdminComplaints />
+
+) : activeTab === "Events" ? (
+  <AdminEvents />
 
   /* NEWS SECTION */
 ) : activeTab === "News & Updates" ? (

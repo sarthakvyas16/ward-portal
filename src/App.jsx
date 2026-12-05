@@ -20,6 +20,7 @@ import NewsDetailsPage from "./pages/NewsDetailsPage";
 import WardTeam from "./pages/WardTeam";
 import VisitorCounter from "./components/VisitorCounter";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import EventDetailsPage from "./pages/EventDetailsPage";
 
 function Home() {
   return (
@@ -78,6 +79,9 @@ export default function App() {
         <Route path="/development/:id" element={<DevelopmentDetailsPage />} />
         <Route path="/news/:id" element={<NewsDetailsPage />} />
         <Route path="/ward-team" element={<WardTeam />} />
+        <Route path="/events/:id" element={<EventDetailsPage />}
+        
+/>
       </Routes>
 
     <SpeedInsights />
