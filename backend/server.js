@@ -14,6 +14,7 @@ const eventRoutes = require("./routes/eventRoutes");
 const eventMediaRoutes = require("./routes/eventMediaRoutes");
 console.log("EVENT ROUTES LOADED:", typeof eventRoutes);
 const familyRegistrationRoutes = require("./routes/familyRegistrationRoutes");
+console.log("FAMILY ROUTE FILE:", typeof familyRegistrationRoutes);
 
 
 const app = express();
@@ -38,6 +39,11 @@ app.get("/api/family-test", (req, res) => {
     success: true,
     message: "Family registration route working",
   });
+});
+
+app.listen(PORT, () => {
+  console.log("FAMILY TEST ROUTE REGISTERED");
+  console.log(`Server running on port ${PORT}`);
 });
 
 
