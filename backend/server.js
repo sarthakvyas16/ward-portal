@@ -33,6 +33,12 @@ app.use("/api/visitors", visitorRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/event-media", eventMediaRoutes);
 app.use("/api/family-registration", familyRegistrationRoutes);
+app.get("/api/family-test", (req, res) => {
+  res.json({
+    success: true,
+    message: "Family registration route working",
+  });
+});
 
 
 app.get("/api/events-test", (req, res) => {
