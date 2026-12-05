@@ -162,7 +162,7 @@ function AdminFamilyRegistrations() {
           <h1 className="text-2xl md:text-3xl font-extrabold">
             Family Registrations
           </h1>
-          <p className="text-sm text-gray-500 mt-2">
+          <p className="text-sm text-white/55 mt-2">
             BJP Parivaar se judne ke liye aaye registration requests.
           </p>
         </div>
@@ -171,7 +171,7 @@ function AdminFamilyRegistrations() {
           <button
             onClick={fetchRegistrations}
             disabled={loading}
-            className="flex items-center justify-center gap-2 rounded-xl border border-[#EAE6E2] bg-white px-4 py-3 text-sm font-bold hover:bg-gray-50 disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#211D20] px-4 py-3 text-sm font-bold hover:bg-white/5 disabled:opacity-50"
           >
             <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
             Refresh
@@ -190,10 +190,10 @@ function AdminFamilyRegistrations() {
 
       {/* Total Count */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        <div className="rounded-2xl border border-[#EAE6E2] bg-white p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#211D20] p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-white/55">
                 Total Registrations
               </p>
               <h2 className="mt-2 text-3xl font-extrabold">
@@ -201,16 +201,16 @@ function AdminFamilyRegistrations() {
               </h2>
             </div>
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-[#FF6D29]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FF6D29]/10 text-[#FF6D29]">
               <Users size={23} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#EAE6E2] bg-white p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#211D20] p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-white/55">
                 Displaying Results
               </p>
               <h2 className="mt-2 text-3xl font-extrabold">
@@ -218,7 +218,7 @@ function AdminFamilyRegistrations() {
               </h2>
             </div>
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-green-600">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-500/10 text-green-400">
               <CheckCircle2 size={23} />
             </div>
           </div>
@@ -226,11 +226,11 @@ function AdminFamilyRegistrations() {
       </div>
 
       {/* Search */}
-      <div className="mb-5 rounded-2xl border border-[#EAE6E2] bg-white p-4">
+      <div className="mb-5 rounded-2xl border border-white/10 bg-[#211D20] p-4">
         <div className="relative">
           <Search
             size={19}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40"
           />
 
           <input
@@ -238,32 +238,32 @@ function AdminFamilyRegistrations() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, mobile number or gender..."
-            className="w-full rounded-xl border border-[#EAE6E2] bg-[#F8F6F4] py-3 pl-12 pr-4 text-sm outline-none focus:border-[#FF6D29]"
+            className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-12 pr-4 text-sm outline-none focus:border-[#FF6D29] focus:ring-2 focus:ring-[#FF6D29]/10"
           />
         </div>
       </div>
 
       {/* Error */}
       {error && (
-        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+        <div className="mb-5 rounded-xl border border-red-200 bg-red-500/10 p-4 text-sm text-red-300">
           {error}
         </div>
       )}
 
       {/* Loading */}
       {loading ? (
-        <div className="rounded-2xl border border-[#EAE6E2] bg-white p-12 text-center">
+        <div className="rounded-2xl border border-white/10 bg-[#211D20] p-12 text-center">
           <RefreshCw size={25} className="mx-auto animate-spin text-[#FF6D29]" />
-          <p className="mt-4 text-sm text-gray-500">
+          <p className="mt-4 text-sm text-white/55">
             Loading registrations...
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#EAE6E2] bg-white">
-          <div className="flex items-center justify-between border-b border-[#EAE6E2] p-5">
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#211D20]">
+          <div className="flex items-center justify-between border-b border-white/10 p-5">
             <div>
               <h3 className="font-extrabold">Registration Records</h3>
-              <p className="mt-1 text-xs text-gray-400">
+              <p className="mt-1 text-xs text-white/40">
                 Personal information is visible only to authorized admins.
               </p>
             </div>
@@ -273,11 +273,11 @@ function AdminFamilyRegistrations() {
 
           {filteredRegistrations.length === 0 ? (
             <div className="px-5 py-16 text-center">
-              <Users size={35} className="mx-auto text-gray-300" />
-              <h3 className="mt-4 font-bold text-gray-700">
+              <Users size={35} className="mx-auto text-white/25" />
+              <h3 className="mt-4 font-bold text-white/80">
                 No Registrations Found
               </h3>
-              <p className="mt-2 text-sm text-gray-400">
+              <p className="mt-2 text-sm text-white/40">
                 {search
                   ? "Try another search term."
                   : "Abhi tak koi registration submit nahi hua hai."}
@@ -288,7 +288,7 @@ function AdminFamilyRegistrations() {
               {/* Desktop Table */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left">
-                  <thead className="bg-[#F8F6F4] text-xs uppercase tracking-wide text-gray-500">
+                  <thead className="bg-white/5 text-xs uppercase tracking-wide text-white/55">
                     <tr>
                       <th className="px-6 py-4">Name</th>
                       <th className="px-6 py-4">Mobile</th>
@@ -298,15 +298,15 @@ function AdminFamilyRegistrations() {
                     </tr>
                   </thead>
 
-                  <tbody className="divide-y divide-[#F0ECE8]">
+                  <tbody className="divide-y divide-white/10">
                     {filteredRegistrations.map((item) => (
                       <tr
                         key={item._id}
-                        className="transition hover:bg-orange-50/30"
+                        className="transition hover:bg-[#FF6D29]/5"
                       >
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-[#FF6D29]">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF6D29]/10 text-[#FF6D29]">
                               <UserRound size={17} />
                             </div>
                             <span className="text-sm font-bold">
@@ -315,11 +315,11 @@ function AdminFamilyRegistrations() {
                           </div>
                         </td>
 
-                        <td className="px-6 py-4 text-sm text-gray-600">
+                        <td className="px-6 py-4 text-sm text-white/65">
                           {item.mobile}
                         </td>
 
-                        <td className="px-6 py-4 text-sm text-gray-600">
+                        <td className="px-6 py-4 text-sm text-white/65">
                           {item.gender === "Male"
                             ? "पुरुष"
                             : item.gender === "Female"
@@ -331,7 +331,7 @@ function AdminFamilyRegistrations() {
                           {item.age} वर्ष
                         </td>
 
-                        <td className="px-6 py-4 text-sm text-gray-500">
+                        <td className="px-6 py-4 text-sm text-white/55">
                           {formatDate(item.createdAt)}
                         </td>
                       </tr>
@@ -345,33 +345,33 @@ function AdminFamilyRegistrations() {
                 {filteredRegistrations.map((item) => (
                   <div
                     key={item._id}
-                    className="rounded-xl border border-[#EAE6E2] bg-[#FDFCFB] p-4"
+                    className="rounded-xl border border-white/10 bg-[#1B181B] p-4"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-[#FF6D29]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF6D29]/10 text-[#FF6D29]">
                         <UserRound size={20} />
                       </div>
 
                       <div>
                         <h4 className="font-bold">{item.name}</h4>
-                        <p className="mt-1 text-xs text-gray-400">
+                        <p className="mt-1 text-xs text-white/40">
                           {formatDate(item.createdAt)}
                         </p>
                       </div>
                     </div>
 
                     <div className="mt-4 grid grid-cols-2 gap-3">
-                      <div className="flex items-center gap-2 text-xs text-gray-600">
+                      <div className="flex items-center gap-2 text-xs text-white/65">
                         <Phone size={15} className="text-[#FF6D29]" />
                         {item.mobile}
                       </div>
 
-                      <div className="flex items-center gap-2 text-xs text-gray-600">
+                      <div className="flex items-center gap-2 text-xs text-white/65">
                         <Cake size={15} className="text-[#FF6D29]" />
                         {item.age} वर्ष
                       </div>
 
-                      <div className="text-xs text-gray-600">
+                      <div className="text-xs text-white/65">
                         Gender:{" "}
                         {item.gender === "Male"
                           ? "पुरुष"
@@ -388,7 +388,7 @@ function AdminFamilyRegistrations() {
         </div>
       )}
 
-      <p className="mt-5 text-xs leading-5 text-gray-400">
+      <p className="mt-5 text-xs leading-5 text-white/40">
         CSV file mein registrations ke naam, mobile number, gender, age
         aur registration date export honge. Is file ko securely store karein.
       </p>
@@ -439,7 +439,7 @@ export default function Admin({ onLogout }) {
   ];
 
   return (
-    <div className="flex min-h-screen bg-[#F5F3F1] text-[#161316]">
+    <div className="relative flex min-h-screen overflow-hidden bg-[#161316] text-white">
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
@@ -493,7 +493,7 @@ export default function Admin({ onLogout }) {
                 className={`flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-sm transition-all ${
                   isActive
                     ? "bg-[#FF6D29] text-white shadow-lg shadow-orange-900/20"
-                    : "text-white/55 hover:bg-white/5 hover:text-white"
+                    : "text-white/55 hover:bg-[#211D20]/5 hover:text-white"
                 }`}
               >
                 <Icon size={18} />
@@ -504,7 +504,7 @@ export default function Admin({ onLogout }) {
         </nav>
 
         <div className="mt-auto p-5">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div className="rounded-2xl border border-white/10 bg-[#211D20]/5 p-4">
             <p className="text-xs font-bold text-white">Ward No. 02</p>
             <p className="mt-1 text-[11px] text-white/40">
               Bareilly, Uttar Pradesh
@@ -518,19 +518,20 @@ export default function Admin({ onLogout }) {
       </aside>
 
       {/* Main Area */}
-      <div className="min-w-0 flex-1">
+      <div className="relative min-w-0 flex-1">
+        <div className="pointer-events-none fixed right-[-140px] top-[-140px] h-[360px] w-[360px] rounded-full bg-[#FF6D29]/[0.06] blur-[100px]" />
         {/* Top Navbar */}
-        <header className="sticky top-0 z-30 flex h-[80px] items-center justify-between border-b border-[#EAE6E2] bg-white px-5 md:px-9">
+        <header className="sticky top-0 z-30 flex h-[80px] items-center justify-between border-b border-white/10 bg-[#1B181B]/95 backdrop-blur-xl px-5 md:px-9">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg p-2 hover:bg-gray-100 lg:hidden"
+              className="rounded-lg p-2 hover:bg-white/10 lg:hidden"
             >
               <Menu size={22} />
             </button>
 
             <div>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-white/40">
                 Ward Portal / Admin
               </p>
               <h2 className="mt-1 text-lg font-extrabold md:text-xl">
@@ -542,19 +543,19 @@ export default function Admin({ onLogout }) {
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <p className="text-xs font-bold">Administrator</p>
-              <p className="mt-1 text-[10px] text-gray-400">
+              <p className="mt-1 text-[10px] text-white/40">
                 Ward Management
               </p>
             </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#453027] text-sm font-extrabold text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF6D29]/15 text-sm font-extrabold text-white">
               A
             </div>
 
             <button
               onClick={onLogout}
               title="Logout"
-              className="flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-100"
+              className="flex items-center gap-2 rounded-xl bg-red-500/10 px-3 py-2 text-xs font-bold text-red-300 transition hover:bg-red-500/20"
             >
               <LogOut size={16} />
               <span className="hidden sm:inline">Logout</span>
@@ -583,12 +584,12 @@ export default function Admin({ onLogout }) {
                   <h1 className="text-2xl font-extrabold md:text-3xl">
                     Welcome to Admin Panel
                   </h1>
-                  <p className="mt-2 text-sm text-gray-500">
+                  <p className="mt-2 text-sm text-white/55">
                     Manage ward development and public services.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#EAE6E2] bg-white px-4 py-3 text-xs font-semibold text-gray-500">
+                <div className="rounded-xl border border-white/10 bg-[#211D20] px-4 py-3 text-xs font-semibold text-white/55">
                   <Clock size={14} className="mr-2 inline" />
                   Management Dashboard
                 </div>
@@ -601,7 +602,7 @@ export default function Admin({ onLogout }) {
                   return (
                     <div
                       key={stat.title}
-                      className="rounded-2xl border border-[#EAE6E2] bg-white p-5 transition-shadow hover:shadow-md md:p-6"
+                      className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#272126] to-[#1D191D] p-5 shadow-[0_10px_35px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6D29]/40 hover:shadow-[0_12px_35px_rgba(255,109,41,0.08)] md:p-6"
                     >
                       <div className="flex items-center justify-between">
                         <div
@@ -612,10 +613,10 @@ export default function Admin({ onLogout }) {
                         >
                           <Icon size={21} style={{ color: stat.color }} />
                         </div>
-                        <ArrowUpRight size={17} className="text-gray-300" />
+                        <ArrowUpRight size={17} className="text-white/25" />
                       </div>
 
-                      <p className="mt-5 text-sm text-gray-500">
+                      <p className="mt-5 text-sm text-white/55">
                         {stat.title}
                       </p>
                       <h3 className="mt-1 text-3xl font-extrabold">
@@ -626,11 +627,11 @@ export default function Admin({ onLogout }) {
                 })}
               </div>
 
-              <div className="rounded-2xl border border-[#EAE6E2] bg-white p-5 md:p-7">
+              <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#242024] to-[#1C191C] p-5 shadow-[0_10px_35px_rgba(0,0,0,0.18)] md:p-7">
                 <h3 className="text-lg font-extrabold">
                   Quick Management
                 </h3>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-white/55">
                   Select a section to manage website content.
                 </p>
 
@@ -645,16 +646,16 @@ export default function Admin({ onLogout }) {
                         <button
                           key={item.name}
                           onClick={() => setActiveTab(item.name)}
-                          className="group rounded-xl border border-[#EAE6E2] p-5 text-left transition-all hover:border-[#FF6D29] hover:bg-orange-50/40"
+                          className="group rounded-xl border border-white/10 bg-white/[0.02] p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6D29]/50 hover:bg-[#FF6D29]/[0.06] hover:shadow-[0_10px_30px_rgba(255,109,41,0.07)]"
                         >
                           <Icon size={22} className="text-[#FF6D29]" />
                           <h4 className="mt-4 font-bold">{item.name}</h4>
-                          <p className="mt-2 text-xs text-gray-400">
+                          <p className="mt-2 text-xs text-white/40">
                             Open and manage {item.name.toLowerCase()}
                           </p>
                           <ArrowUpRight
                             size={17}
-                            className="ml-auto mt-3 text-gray-300 group-hover:text-[#FF6D29]"
+                            className="ml-auto mt-3 text-white/25 group-hover:text-[#FF6D29]"
                           />
                         </button>
                       );
@@ -662,12 +663,12 @@ export default function Admin({ onLogout }) {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl border border-[#EAE6E2] bg-white p-5 md:p-7">
+              <div className="mt-6 rounded-2xl border border-white/10 bg-gradient-to-br from-[#242024] to-[#1C191C] p-5 shadow-[0_10px_35px_rgba(0,0,0,0.18)] md:p-7">
                 <h3 className="text-lg font-extrabold">
                   Admin Workspace
                 </h3>
 
-                <div className="mt-5 flex items-start gap-3 rounded-xl bg-[#F8F6F4] p-5">
+                <div className="mt-5 flex items-start gap-3 rounded-xl bg-white/5 p-5">
                   <div className="rounded-lg bg-[#FF6D29]/10 p-2">
                     <LayoutDashboard
                       size={18}
@@ -679,7 +680,7 @@ export default function Admin({ onLogout }) {
                     <p className="text-sm font-bold">
                       Workspace is ready
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-gray-500">
+                    <p className="mt-1 text-xs leading-5 text-white/55">
                       Your ward website management dashboard is set up.
                       Manage your website sections from the sidebar.
                     </p>
@@ -688,7 +689,7 @@ export default function Admin({ onLogout }) {
               </div>
             </>
           ) : (
-            <div className="rounded-2xl border border-[#EAE6E2] bg-white p-10 text-center md:p-16">
+            <div className="rounded-2xl border border-white/10 bg-[#211D20] p-10 text-center md:p-16">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50">
                 <Lightbulb size={25} className="text-[#FF6D29]" />
               </div>
@@ -697,7 +698,7 @@ export default function Admin({ onLogout }) {
                 {activeTab}
               </h2>
 
-              <p className="mx-auto mt-2 max-w-md text-sm text-gray-500">
+              <p className="mx-auto mt-2 max-w-md text-sm text-white/55">
                 This management section is ready for development.
                 We'll add its features next.
               </p>
